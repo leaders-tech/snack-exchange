@@ -69,11 +69,13 @@ const waiting = () => state.offers.some((o) => o.sender === state.you);
 function snackItem(name, isMine) {
   const item = document.createElement("li");
   const picked = name === (isMine ? mine : theirs);
-  const card = button("snack", label(name), () => {
+  const card = button("snack", "", () => {
     if (isMine) mine = picked ? null : name;
     else theirs = picked ? null : name;
     render();
   });
+  const [icon, ...words] = label(name).split(" ");
+  card.append(element("span", "icon", icon), element("span", "title", words.join(" ")));
   card.dataset.snack = name;
   card.disabled = waiting();
   card.classList.toggle("picked", picked);
@@ -93,7 +95,9 @@ function personCard(member) {
   const card = element("div", "person");
   card.dataset.name = member.name;
   const title = element("h2", "");
-  title.append(element("span", member.online ? "dot online" : "dot"), member.name);
+  const avatar = element("span", "avatar", [...member.name][0].toUpperCase());
+  avatar.append(element("span", member.online ? "dot online" : "dot"));
+  title.append(avatar, member.name);
   if (!member.online) title.append(element("span", "away", " · away"));
   const list = element("ul", "");
   list.append(...member.snacks.map((name) => snackItem(name, false)));
