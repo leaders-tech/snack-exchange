@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snack Exchange</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <h1><a href="/">Snack Exchange</a></h1>
+
+    <p id="intro" hidden></p>
+    <div id="enter" class="row" hidden>
+      <input id="name" class="grow" maxlength="20" placeholder="Your name" aria-label="Your name">
+      <button id="go"></button>
+    </div>
+
+    <section id="room" hidden>
+      <p class="row">
+        <span id="who" class="grow-text"></span>
+        <button id="rename" class="link">Change name</button>
+      </p>
+      <div class="row">
+        <input id="link" class="grow" readonly aria-label="Room link">
+        <button id="copy" class="secondary">Copy link</button>
+      </div>
+
+      <div id="offers"></div>
+      <p id="status" aria-live="polite"></p>
+
+      <div class="person mine">
+        <h2>Your snacks</h2>
+        <ul id="mine"></ul>
+      </div>
+
+      <div id="editor" class="box" hidden>
+        <p id="editor-title"></p>
+        <div class="row">
+          <select id="new" aria-label="New snack"></select>
+          <input id="custom" class="grow" maxlength="30" placeholder="Your snack" aria-label="Your snack" hidden>
+          <button id="save-snack">Save</button>
+          <button id="close-editor" class="secondary">Close</button>
+        </div>
+      </div>
+
+      <h2 class="heading">In this room</h2>
+      <div id="others"></div>
+
+      <button id="propose" class="wide" hidden></button>
+    </section>
+
+    <p id="error" role="alert"></p>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
