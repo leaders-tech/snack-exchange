@@ -1,0 +1,17 @@
+services:
+  web:
+    build:
+      context: .
+    environment:
+      PORT: "8080"
+      DB_PATH: /data/snacks3.sqlite3
+    expose:
+      - "8080"
+    labels:
+      tlfpaas.route: "web"
+    restart: unless-stopped
+    volumes:
+      - sqlite_data:/data
+
+volumes:
+  sqlite_data:
